@@ -233,6 +233,30 @@
   var WEB_URL = 'https://bonair.com.tr/';
   var WEB_TEXT = 'www.bonair.com.tr';   // imzada goruntulenen web adresi (sabit)
 
+  // ---- MEVSIMLIK TEMA (sablon gorseli) -----------------------------------
+  // Tarih araligi icindeyken imza fotografi normal sablon yerine temanin
+  // sablonuyla uretilir. Aralik bitince sayfa kendiliginden normale doner.
+  // ONEMLI: fotograf kopyalama aninda imzaya gomulur; tema bittiginde
+  // temali imzayi almis herkesin imzasini YENIDEN KOPYALAMASI gerekir.
+  //
+  // Elle denemek icin: ?tema=yilbasi (temayi zorla) / ?tema=normal (kapat)
+  //
+  // sablon : 1313x438 PNG — normal sablonla ayni olcu ve ayni sol kolon
+  //          (logo + iletisim ikonlari) olmali, yoksa DRAW koordinatlari kayar.
+  // metinMax: ad/unvan satirinin en fazla genisligi (px). Yilbasi sablonunda
+  //          x~505'te agac basladigi icin uzun ad/unvan oraya tasmasin diye.
+  var TEMALAR = [
+    { ad: 'yilbasi', sablon: 'imza-sablon-yilbasi.png', bas: '2026-12-15', bit: '2027-01-15', metinMax: 495 }
+  ];
+  var TEMA = (function() {
+    var q = (location.search.match(/[?&]tema=([a-z]+)/) || [])[1];
+    if (q === 'normal') return null;
+    if (q) return TEMALAR.filter(function(t) { return t.ad === q; })[0] || null;
+    var d = new Date();
+    var bugun = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    return TEMALAR.filter(function(t) { return bugun >= t.bas && bugun <= t.bit; })[0] || null;
+  })();
+
   // ---- GECICI DUYURU HANESI --------------------------------------------
   // Imzanin altinda, gizlilik metninin ustunde cikan gecici duyuru gorseli.
   // Fuar katilimi, bakim/sistem duyurusu, bayram mesaji vb. icin kullanilir.
@@ -282,10 +306,15 @@
     web:   { x: 48, by: 383.0, size: 25, ls: 0, font: "'MontR'", max: 430 }
   };
 
+  if (TEMA && TEMA.metinMax) {
+    DRAW.name.max = Math.min(DRAW.name.max, TEMA.metinMax);
+    DRAW.title.max = Math.min(DRAW.title.max, TEMA.metinMax);
+  }
+
   var canvas = document.getElementById('sigCanvas');
   var ctx = canvas.getContext('2d');
   var template = new Image();
-  template.src = 'imza-sablon.png';
+  template.src = TEMA ? TEMA.sablon : 'imza-sablon.png';
   var fontsReady = false;
   var templateReady = false;
 

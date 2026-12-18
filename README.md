@@ -197,10 +197,24 @@ gerekmez — yeter ki `imza-*.png` dosyaları site köküne deploy edilsin.
 |---|---|
 | `index.html` | Uygulamanın tamamı (form + imza üreteci + yönergeler) |
 | `imza-sablon.png` | İmzanın boş şablonu (logo, hangar, ikonlar, adres) |
+| `imza-sablon-yilbasi.png` | Yılbaşı + gogo işbirliği temalı şablon (bkz. Mevsimlik tema) |
 | `ornek-duyuru.png` | Duyuru için hazır tasarım şablonu (1240×160) |
 | `imza-ig / in / globe / pdf .png` | Sosyal ve link ikonları (tıklanabilir) |
 | `fonts/` | Montserrat yazı tipi (imza fotoğrafında kullanılır) |
 | `firebase.json`, `.firebaserc` | Firebase Hosting ayarları |
+
+### Mevsimlik tema (yılbaşı vb.)
+
+`index.html` içindeki `TEMALAR` listesi, belli tarihler arasında imza
+fotoğrafının normal şablon yerine temalı bir şablonla üretilmesini sağlar.
+Şu an tanımlı: **yılbaşı + Bonair Technic × gogo** (`imza-sablon-yilbasi.png`,
+15 Aralık 2026 – 15 Ocak 2027). Aralık bitince sayfa kendiliğinden normale döner.
+
+- Denemek için: `?tema=yilbasi` (zorla aç) · `?tema=normal` (kapat)
+- Temalı şablon da **1313 × 438** olmalı ve sol kolonu (logo + iletişim
+  ikonları) normal şablonla aynı yerde tutmalı.
+- Fotoğraf kopyalama anında imzaya gömülür: tema bittiğinde temalı imzayı
+  almış herkesin **imzasını yeniden kopyalaması** gerekir.
 
 ### Şablon görselini değiştirmek
 
